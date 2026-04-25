@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Spend - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <!-- Logo Icon (Approximated) -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+                <line x1="6" y1="12" x2="18" y2="12"></line>
+                <path d="M12 8v8"></path>
+            </svg>
+            <span>SMART SPEND</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="dashboard.html" class="active">Home</a>
+            <a href="reports.html">Reports</a>
+            <a href="add-expense.html">Add Expense</a>
+            <a href="expense-list.html">Expense List</a>
+            <a href="account.html">Account</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="login.html"><button class="btn-login">Log In</button></a>
+            <a href="register.html"><button class="btn-register">Register</button></a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        
+        <!-- Row 1: Summary Cards -->
+        <div class="grid-row top">
+            <!-- Monthly Spending -->
+            <div class="card">
+                <div class="top-card-header">
+                    <div>
+                        <div class="card-title">Monthly Spending</div>
+                        <div class="amount green">4,287.50</div>
+                    </div>
+                    <div class="card-icon">
+                        <i data-lucide="wallet"></i>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-red">+12.5%</span> vs last month
+                </div>
+            </div>
+
+            <!-- Monthly Budget -->
+            <div class="card">
+                <div class="top-card-header">
+                    <div>
+                        <div class="card-title">Monthly Budget</div>
+                        <div class="amount black">6,000.00</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="budget-used-text">Used</div>
+                    <div class="budget-percentage">71.5%</div>
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="budget-remaining">Remaining: 1,712.50</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2: Charts -->
+        <div class="grid-row middle">
+            <!-- Spending Trend -->
+            <div class="card">
+                <div class="chart-header">
+                    <div class="chart-title">Spending Trend</div>
+                    <select class="dropdown">
+                        <option>Last 6 Months</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Category Breakdown -->
+            <div class="card">
+                <div class="chart-header">
+                    <div class="chart-title">Category Breakdown</div>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="chart-container">
+                    <canvas id="doughnutChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 3: Image & Transactions -->
+        <div class="grid-row bottom">
+            <!-- Illustration -->
+            <div class="card illustration-card">
+                <img src="assets/div.png" alt="Dashboard Illustration">
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="card">
+                <div class="chart-header">
+                    <div class="chart-title">Recent Transactions</div>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="tx-desc">
+                                    <div class="tx-icon"><i data-lucide="utensils"></i></div>
+                                    Olive Garden Restaurant
+                                </div>
+                            </td>
+                            <td><span class="badge-cat bg-dining">Dining</span></td>
+                            <td class="tx-date">Nov 27, 2024</td>
+                            <td class="tx-amount">87.50</td>
+                            <td>
+                                <div class="tx-actions">
+                                    <i data-lucide="pencil"></i>
+                                    <i data-lucide="trash-2"></i>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="tx-desc">
+                                    <div class="tx-icon"><i data-lucide="shopping-cart"></i></div>
+                                    Whole Foods Market
+                                </div>
+                            </td>
+                            <td><span class="badge-cat bg-groceries">Groceries</span></td>
+                            <td class="tx-date">Nov 27, 2024</td>
+                            <td class="tx-amount">59.00</td>
+                            <td>
+                                <div class="tx-actions">
+                                    <i data-lucide="pencil"></i>
+                                    <i data-lucide="trash-2"></i>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="tx-desc">
+                                    <div class="tx-icon"><i data-lucide="fuel"></i></div>
+                                    Shell Gas Station
+                                </div>
+                            </td>
+                            <td><span class="badge-cat bg-transport">Transport</span></td>
+                            <td class="tx-date">Nov 26, 2024</td>
+                            <td class="tx-amount">120.50</td>
+                            <td>
+                                <div class="tx-actions">
+                                    <i data-lucide="pencil"></i>
+                                    <i data-lucide="trash-2"></i>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="tx-desc">
+                                    <div class="tx-icon"><i data-lucide="film"></i></div>
+                                    Netflix Subscription
+                                </div>
+                            </td>
+                            <td><span class="badge-cat bg-entertainment">Entertainment</span></td>
+                            <td class="tx-date">Nov 25, 2024</td>
+                            <td class="tx-amount">80.00</td>
+                            <td>
+                                <div class="tx-actions">
+                                    <i data-lucide="pencil"></i>
+                                    <i data-lucide="trash-2"></i>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="tx-desc">
+                                    <div class="tx-icon"><i data-lucide="dumbbell"></i></div>
+                                    Planet Fitness Gym
+                                </div>
+                            </td>
+                            <td><span class="badge-cat bg-health">Health</span></td>
+                            <td class="tx-date">Nov 24, 2024</td>
+                            <td class="tx-amount">817.50</td>
+                            <td>
+                                <div class="tx-actions">
+                                    <i data-lucide="pencil"></i>
+                                    <i data-lucide="trash-2"></i>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Initialize Icons and Charts -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Line Chart (Spending Trend)
+        const ctxLine = document.getElementById('lineChart').getContext('2d');
+        new Chart(ctxLine, {
+            type: 'line',
+            data: {
+                labels: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG'],
+                datasets: [{
+                    label: 'Spending',
+                    data: [30000, 36000, 48000, 40000, 52000, 59000, 70000, 64000, 78000],
+                    borderColor: '#125e3a',
+                    backgroundColor: '#125e3a',
+                    borderWidth: 2,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#125e3a',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 90000,
+                        ticks: {
+                            stepSize: 10000,
+                            callback: function(value) {
+                                return value.toLocaleString();
+                            },
+                            font: { size: 10 }
+                        },
+                        grid: { display: false }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 10, weight: 'bold' } }
+                    }
+                }
+            }
+        });
+
+        // Doughnut Chart (Category Breakdown)
+        const ctxDoughnut = document.getElementById('doughnutChart').getContext('2d');
+        new Chart(ctxDoughnut, {
+            type: 'doughnut',
+            data: {
+                labels: ['Dining', 'Groceries', 'Others', 'Shopping', 'Entertainment', 'Health', 'Transport'],
+                datasets: [{
+                    data: [23, 33.1, 3.73, 6.53, 7.93, 10.5, 15.2],
+                    backgroundColor: [
+                        '#125e3a', // Dining (Dark Green)
+                        '#fbbf24', // Groceries (Orange/Yellow)
+                        '#6b7280', // Others (Gray)
+                        '#f59e0b', // Shopping (Orange)
+                        '#8b5cf6', // Entertainment (Purple)
+                        '#10b981', // Health (Bright Green)
+                        '#3b82f6'  // Transport (Blue)
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '50%',
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            font: { size: 11 },
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

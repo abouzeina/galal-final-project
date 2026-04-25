@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Spend - Add Expense</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+                <line x1="6" y1="12" x2="18" y2="12"></line>
+                <path d="M12 8v8"></path>
+            </svg>
+            <span>SMART SPEND</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Home</a>
+            <a href="reports.html">Reports</a>
+            <a href="add-expense.html" class="active">Add Expense</a>
+            <a href="expense-list.html">Expense List</a>
+            <a href="account.html">Account</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="login.html"><button class="btn-login">Log In</button></a>
+            <a href="register.html"><button class="btn-register">Register</button></a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main add-expense-container">
+        
+        <div class="add-expense-card">
+            
+            <div class="add-expense-header">
+                <div class="receipt-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="16" height="12" rx="2" ry="2"></rect>
+                        <circle cx="12" cy="10" r="2"></circle>
+                        <line x1="8" y1="10" x2="8.01" y2="10"></line>
+                        <line x1="16" y1="10" x2="16.01" y2="10"></line>
+                        <line x1="6" y1="19" x2="18" y2="19"></line>
+                        <line x1="6" y1="22" x2="18" y2="22"></line>
+                    </svg>
+                </div>
+                <h2 class="add-expense-title">Add Expense</h2>
+            </div>
+
+            <form class="add-expense-form" action="#">
+                
+                <!-- Amount -->
+                <div class="form-group">
+                    <label>Amount</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon-left"><i data-lucide="banknote"></i></span>
+                        <input type="text" class="form-control" placeholder="Enter Amount">
+                    </div>
+                </div>
+
+                <!-- Category -->
+                <div class="form-group">
+                    <label>Category</label>
+                    <div class="select-wrapper input-wrapper">
+                        <span class="input-icon-left"><i data-lucide="layers"></i></span>
+                        <select class="form-control">
+                            <option value="" disabled selected hidden>Select Category</option>
+                            <option value="dining">Food & Dining</option>
+                            <option value="transport">Transportation</option>
+                            <option value="shopping">Shopping</option>
+                        </select>
+                        <span class="select-icon-right"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+                    </div>
+                </div>
+
+                <!-- Date -->
+                <div class="form-group">
+                    <label>Date</label>
+                    <div class="select-wrapper input-wrapper">
+                        <span class="input-icon-left"><i data-lucide="calendar"></i></span>
+                        <!-- Using type="text" to match the exact placeholder look from design, a real app might use type="date" -->
+                        <select class="form-control">
+                            <option value="" disabled selected hidden>Select Date</option>
+                            <option value="today">Today</option>
+                            <option value="yesterday">Yesterday</option>
+                        </select>
+                        <span class="select-icon-right"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-add-expense">
+                    <i data-lucide="plus" style="width:18px;height:18px;"></i> Add
+                </button>
+
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

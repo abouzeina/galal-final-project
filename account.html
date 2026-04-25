@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Spend - Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+                <line x1="6" y1="12" x2="18" y2="12"></line>
+                <path d="M12 8v8"></path>
+            </svg>
+            <span>SMART SPEND</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Home</a>
+            <a href="reports.html">Reports</a>
+            <a href="add-expense.html">Add Expense</a>
+            <a href="expense-list.html">Expense List</a>
+            <a href="account.html" class="active">Account</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="login.html"><button class="btn-login">Log In</button></a>
+            <a href="register.html"><button class="btn-register">Register</button></a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        
+        <h1 class="page-title">Account</h1>
+
+        <!-- Profile Card -->
+        <div class="card profile-card">
+            <div class="profile-info">
+                <div class="avatar-wrapper">
+                    <!-- Placeholder avatar, using a generic image URL since we don't have the exact user photo -->
+                    <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=d1d5db&color=374151" alt="Alex Johnson">
+                    <div class="verified-badge-icon">
+                        <i data-lucide="check"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="profile-name">Alex Johnson</div>
+                    <div class="profile-email">alex.johnson@fintech.com</div>
+                    <div class="profile-status">
+                        <i data-lucide="shield-check"></i> Verified Account
+                    </div>
+                </div>
+            </div>
+            <button class="btn-logout">
+                <i data-lucide="log-out"></i> Logout
+            </button>
+        </div>
+
+        <!-- Personal Details -->
+        <div class="card">
+            <h2 class="card-title" style="margin-bottom: 24px; font-size: 18px; color: #111827; font-weight: 700;">Personal Details</h2>
+            
+            <form action="#">
+                <div class="form-grid">
+                    <!-- Full Name -->
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Full Name</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon-left"><i data-lucide="user"></i></span>
+                            <input type="text" class="form-control" value="Alex Johnson">
+                        </div>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Email Address</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon-left"><i data-lucide="mail"></i></span>
+                            <input type="email" class="form-control" value="alex.johnson@fintech.com">
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon-left"><i data-lucide="lock"></i></span>
+                            <input type="password" class="form-control has-right-icon" value="password123">
+                            <span class="input-icon-right"><i data-lucide="eye"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Update Button -->
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <button type="button" class="btn-update">
+                            <i data-lucide="save"></i> Update Profile
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Row: Category & Budget -->
+        <div class="grid-row top">
+            <!-- Category Management -->
+            <div class="card">
+                <h2 class="card-title" style="margin-bottom: 16px; font-size: 18px; color: #111827; font-weight: 700;">Category Management</h2>
+                <p style="font-size: 14px; color: #374151; margin-bottom: 16px;">Current Categories</p>
+                
+                <div class="categories-container">
+                    <div class="cat-pill pill-green">Food & Dining <i data-lucide="x"></i></div>
+                    <div class="cat-pill pill-blue">Transportation <i data-lucide="x"></i></div>
+                    <div class="cat-pill pill-purple">Entertainment <i data-lucide="x"></i></div>
+                    <div class="cat-pill pill-green">Food & Dining <i data-lucide="x"></i></div>
+                    <div class="cat-pill pill-blue">Transportation <i data-lucide="x"></i></div>
+                    <div class="cat-pill pill-purple">Entertainment <i data-lucide="x"></i></div>
+                    <div class="cat-pill pill-orange">Shopping <i data-lucide="x"></i></div>
+                    <div class="cat-pill pill-red">Healthcare <i data-lucide="x"></i></div>
+                    <div class="cat-pill pill-red">Healthcare <i data-lucide="x"></i></div>
+                </div>
+            </div>
+
+            <!-- Monthly Budget -->
+            <div class="card">
+                <h2 class="card-title" style="margin-bottom: 16px; font-size: 18px; color: #111827; font-weight: 700;">Monthly Budget</h2>
+                <p style="font-size: 14px; color: #374151; margin-bottom: 8px;">Total Monthly Budget</p>
+                
+                <input type="text" class="budget-input" value="2,500">
+
+                <div class="current-spending-container">
+                    <div class="current-spending-label">Current Spending</div>
+                    <div class="current-spending-amount">$1,847</div>
+                    
+                    <div class="budget-progress-track">
+                        <div class="budget-progress-fill"></div>
+                    </div>
+                    <div class="budget-progress-text">74% of budget used</div>
+                </div>
+
+                <button type="button" class="btn-update" style="margin-top: 24px;">
+                    <i data-lucide="save"></i> Save Budget
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

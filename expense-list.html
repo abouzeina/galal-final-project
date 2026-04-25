@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Spend - Expense List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+                <line x1="6" y1="12" x2="18" y2="12"></line>
+                <path d="M12 8v8"></path>
+            </svg>
+            <span>SMART SPEND</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Home</a>
+            <a href="reports.html">Reports</a>
+            <a href="add-expense.html">Add Expense</a>
+            <a href="expense-list.html" class="active">Expense List</a>
+            <a href="account.html">Account</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="login.html"><button class="btn-login">Log In</button></a>
+            <a href="register.html"><button class="btn-register">Register</button></a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        
+        <div class="expense-list-header">
+            <h1 class="page-title">Expense List</h1>
+            <div class="badge-count">124 Expenses</div>
+        </div>
+
+        <div class="search-filter-row">
+            <div class="search-wrapper">
+                <i data-lucide="search"></i>
+                <input type="text" class="search-input" placeholder="Search">
+            </div>
+            <button class="btn-filter">
+                <i data-lucide="filter" style="width:16px; height:16px;"></i> Filter
+            </button>
+            <button class="btn-sort">
+                <i data-lucide="arrow-up-down" style="width:16px; height:16px;"></i> Sort
+            </button>
+        </div>
+
+        <!-- Table -->
+        <div class="expense-table-card">
+            <table class="expense-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Payment</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Row 1 -->
+                    <tr>
+                        <td>
+                            <div class="date-cell">
+                                <div class="date-icon"><i data-lucide="calendar"></i></div>
+                                <div class="date-info">
+                                    <span class="date-main">Jan 15, 2024</span>
+                                    <span class="date-sub">Monday</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="amt-cell">$42.50</td>
+                        <td>
+                            <span class="badge-cat-icon cat-dining">
+                                <i data-lucide="utensils"></i> Food & Dining
+                            </span>
+                        </td>
+                        <td>
+                            <div class="payment-cell">
+                                <!-- Fake Visa Logo -->
+                                <svg viewBox="0 0 32 10" width="32" style="fill:#1a1f71;"><path d="M12.2,0L9.4,9.6H6.1L8.9,0H12.2z M21.7,0.3c-0.8-0.3-2.1-0.6-3.7-0.6c-3.3,0-5.6,1.7-5.6,4.1c0,1.8,1.6,2.8,2.8,3.4  c1.2,0.6,1.6,1,1.6,1.5c0,0.8-0.9,1.1-1.8,1.1c-1.5,0-2.3-0.2-3.3-0.7l-0.5-0.2l-0.5,3c0.9,0.4,2.6,0.8,4.3,0.8  c3.5,0,5.8-1.7,5.8-4.3c0-1.4-0.8-2.5-2.7-3.4c-1.1-0.5-1.7-0.9-1.7-1.4c0-0.5,0.6-0.9,1.7-0.9c1.2,0,2,0.2,2.8,0.5L21.7,0.3z   M30.6,0h-2.5c-0.6,0-1.1,0.3-1.4,0.9l-4,9.6h3.4l0.7-1.9h4.1l0.4,1.9h3L30.6,0z M27.6,5.8l1.6-4.3l0.9,4.3H27.6z M6.9,0L4.9,6.5  L4.1,1.2C4,0.5,3.4,0,2.6,0H0v0.1c0.5,0.1,1.1,0.3,1.7,0.5c0.3,0.1,0.4,0.3,0.5,0.6l2.1,8.4H7.8L10.3,0H6.9z"/></svg>
+                                **** 4242
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-edit"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button class="btn-action btn-delete"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 2 -->
+                    <tr>
+                        <td>
+                            <div class="date-cell">
+                                <div class="date-icon"><i data-lucide="calendar"></i></div>
+                                <div class="date-info">
+                                    <span class="date-main">Jan 14, 2024</span>
+                                    <span class="date-sub">Sunday</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="amt-cell">$18.75</td>
+                        <td>
+                            <span class="badge-cat-icon cat-transport">
+                                <i data-lucide="car"></i> Transportation
+                            </span>
+                        </td>
+                        <td>
+                            <div class="payment-cell">
+                                <!-- Fake Mastercard Logo -->
+                                <svg viewBox="0 0 36 22" width="24"><circle cx="11" cy="11" r="11" fill="#eb001b"/><circle cx="25" cy="11" r="11" fill="#f79e1b"/><path d="M18,17.7c-2.4-1.6-4-4.3-4-7.4s1.6-5.8,4-7.4c2.4,1.6,4,4.3,4,7.4S20.4,16.1,18,17.7z" fill="#ff5f00"/></svg>
+                                **** 8765
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-edit"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button class="btn-action btn-delete"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 3 -->
+                    <tr>
+                        <td>
+                            <div class="date-cell">
+                                <div class="date-icon"><i data-lucide="calendar"></i></div>
+                                <div class="date-info">
+                                    <span class="date-main">Jan 13, 2024</span>
+                                    <span class="date-sub">Saturday</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="amt-cell">$125.00</td>
+                        <td>
+                            <span class="badge-cat-icon cat-shopping">
+                                <i data-lucide="shopping-bag"></i> Shopping
+                            </span>
+                        </td>
+                        <td>
+                            <div class="payment-cell">
+                                <svg viewBox="0 0 32 10" width="32" style="fill:#1a1f71;"><path d="M12.2,0L9.4,9.6H6.1L8.9,0H12.2z M21.7,0.3c-0.8-0.3-2.1-0.6-3.7-0.6c-3.3,0-5.6,1.7-5.6,4.1c0,1.8,1.6,2.8,2.8,3.4  c1.2,0.6,1.6,1,1.6,1.5c0,0.8-0.9,1.1-1.8,1.1c-1.5,0-2.3-0.2-3.3-0.7l-0.5-0.2l-0.5,3c0.9,0.4,2.6,0.8,4.3,0.8  c3.5,0,5.8-1.7,5.8-4.3c0-1.4-0.8-2.5-2.7-3.4c-1.1-0.5-1.7-0.9-1.7-1.4c0-0.5,0.6-0.9,1.7-0.9c1.2,0,2,0.2,2.8,0.5L21.7,0.3z   M30.6,0h-2.5c-0.6,0-1.1,0.3-1.4,0.9l-4,9.6h3.4l0.7-1.9h4.1l0.4,1.9h3L30.6,0z M27.6,5.8l1.6-4.3l0.9,4.3H27.6z M6.9,0L4.9,6.5  L4.1,1.2C4,0.5,3.4,0,2.6,0H0v0.1c0.5,0.1,1.1,0.3,1.7,0.5c0.3,0.1,0.4,0.3,0.5,0.6l2.1,8.4H7.8L10.3,0H6.9z"/></svg>
+                                **** 4242
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-edit"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button class="btn-action btn-delete"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 4 -->
+                    <tr>
+                        <td>
+                            <div class="date-cell">
+                                <div class="date-icon"><i data-lucide="calendar"></i></div>
+                                <div class="date-info">
+                                    <span class="date-main">Jan 12, 2024</span>
+                                    <span class="date-sub">Friday</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="amt-cell">$8.50</td>
+                        <td>
+                            <span class="badge-cat-icon cat-coffee">
+                                <i data-lucide="coffee"></i> Coffee
+                            </span>
+                        </td>
+                        <td>
+                            <div class="payment-cell">
+                                <svg viewBox="0 0 36 22" width="24"><circle cx="11" cy="11" r="11" fill="#eb001b"/><circle cx="25" cy="11" r="11" fill="#f79e1b"/><path d="M18,17.7c-2.4-1.6-4-4.3-4-7.4s1.6-5.8,4-7.4c2.4,1.6,4,4.3,4,7.4S20.4,16.1,18,17.7z" fill="#ff5f00"/></svg>
+                                **** 8765
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-edit"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button class="btn-action btn-delete"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 5 -->
+                    <tr>
+                        <td>
+                            <div class="date-cell">
+                                <div class="date-icon"><i data-lucide="calendar"></i></div>
+                                <div class="date-info">
+                                    <span class="date-main">Jan 11, 2024</span>
+                                    <span class="date-sub">Thursday</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="amt-cell">$65.00</td>
+                        <td>
+                            <span class="badge-cat-icon cat-groceries">
+                                <i data-lucide="shopping-basket"></i> Groceries
+                            </span>
+                        </td>
+                        <td>
+                            <div class="payment-cell">
+                                <svg viewBox="0 0 32 10" width="32" style="fill:#1a1f71;"><path d="M12.2,0L9.4,9.6H6.1L8.9,0H12.2z M21.7,0.3c-0.8-0.3-2.1-0.6-3.7-0.6c-3.3,0-5.6,1.7-5.6,4.1c0,1.8,1.6,2.8,2.8,3.4  c1.2,0.6,1.6,1,1.6,1.5c0,0.8-0.9,1.1-1.8,1.1c-1.5,0-2.3-0.2-3.3-0.7l-0.5-0.2l-0.5,3c0.9,0.4,2.6,0.8,4.3,0.8  c3.5,0,5.8-1.7,5.8-4.3c0-1.4-0.8-2.5-2.7-3.4c-1.1-0.5-1.7-0.9-1.7-1.4c0-0.5,0.6-0.9,1.7-0.9c1.2,0,2,0.2,2.8,0.5L21.7,0.3z   M30.6,0h-2.5c-0.6,0-1.1,0.3-1.4,0.9l-4,9.6h3.4l0.7-1.9h4.1l0.4,1.9h3L30.6,0z M27.6,5.8l1.6-4.3l0.9,4.3H27.6z M6.9,0L4.9,6.5  L4.1,1.2C4,0.5,3.4,0,2.6,0H0v0.1c0.5,0.1,1.1,0.3,1.7,0.5c0.3,0.1,0.4,0.3,0.5,0.6l2.1,8.4H7.8L10.3,0H6.9z"/></svg>
+                                **** 4242
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-edit"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button class="btn-action btn-delete"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 6 -->
+                    <tr>
+                        <td>
+                            <div class="date-cell">
+                                <div class="date-icon"><i data-lucide="calendar"></i></div>
+                                <div class="date-info">
+                                    <span class="date-main">Jan 10, 2024</span>
+                                    <span class="date-sub">Wednesday</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="amt-cell">$15.99</td>
+                        <td>
+                            <span class="badge-cat-icon cat-entertainment">
+                                <i data-lucide="film"></i> Entertainment
+                            </span>
+                        </td>
+                        <td>
+                            <div class="payment-cell">
+                                <svg viewBox="0 0 36 22" width="24"><circle cx="11" cy="11" r="11" fill="#eb001b"/><circle cx="25" cy="11" r="11" fill="#f79e1b"/><path d="M18,17.7c-2.4-1.6-4-4.3-4-7.4s1.6-5.8,4-7.4c2.4,1.6,4,4.3,4,7.4S20.4,16.1,18,17.7z" fill="#ff5f00"/></svg>
+                                **** 8765
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-edit"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button class="btn-action btn-delete"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 7 -->
+                    <tr>
+                        <td>
+                            <div class="date-cell">
+                                <div class="date-icon"><i data-lucide="calendar"></i></div>
+                                <div class="date-info">
+                                    <span class="date-main">Jan 09, 2024</span>
+                                    <span class="date-sub">Tuesday</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="amt-cell">$32.00</td>
+                        <td>
+                            <span class="badge-cat-icon cat-fitness">
+                                <i data-lucide="dumbbell"></i> Fitness
+                            </span>
+                        </td>
+                        <td>
+                            <div class="payment-cell">
+                                <svg viewBox="0 0 32 10" width="32" style="fill:#1a1f71;"><path d="M12.2,0L9.4,9.6H6.1L8.9,0H12.2z M21.7,0.3c-0.8-0.3-2.1-0.6-3.7-0.6c-3.3,0-5.6,1.7-5.6,4.1c0,1.8,1.6,2.8,2.8,3.4  c1.2,0.6,1.6,1,1.6,1.5c0,0.8-0.9,1.1-1.8,1.1c-1.5,0-2.3-0.2-3.3-0.7l-0.5-0.2l-0.5,3c0.9,0.4,2.6,0.8,4.3,0.8  c3.5,0,5.8-1.7,5.8-4.3c0-1.4-0.8-2.5-2.7-3.4c-1.1-0.5-1.7-0.9-1.7-1.4c0-0.5,0.6-0.9,1.7-0.9c1.2,0,2,0.2,2.8,0.5L21.7,0.3z   M30.6,0h-2.5c-0.6,0-1.1,0.3-1.4,0.9l-4,9.6h3.4l0.7-1.9h4.1l0.4,1.9h3L30.6,0z M27.6,5.8l1.6-4.3l0.9,4.3H27.6z M6.9,0L4.9,6.5  L4.1,1.2C4,0.5,3.4,0,2.6,0H0v0.1c0.5,0.1,1.1,0.3,1.7,0.5c0.3,0.1,0.4,0.3,0.5,0.6l2.1,8.4H7.8L10.3,0H6.9z"/></svg>
+                                **** 4242
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-edit"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button class="btn-action btn-delete"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 8 -->
+                    <tr>
+                        <td>
+                            <div class="date-cell">
+                                <div class="date-icon"><i data-lucide="calendar"></i></div>
+                                <div class="date-info">
+                                    <span class="date-main">Jan 08, 2024</span>
+                                    <span class="date-sub">Monday</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="amt-cell">$89.99</td>
+                        <td>
+                            <span class="badge-cat-icon cat-tech">
+                                <i data-lucide="laptop"></i> Technology
+                            </span>
+                        </td>
+                        <td>
+                            <div class="payment-cell">
+                                <svg viewBox="0 0 36 22" width="24"><circle cx="11" cy="11" r="11" fill="#eb001b"/><circle cx="25" cy="11" r="11" fill="#f79e1b"/><path d="M18,17.7c-2.4-1.6-4-4.3-4-7.4s1.6-5.8,4-7.4c2.4,1.6,4,4.3,4,7.4S20.4,16.1,18,17.7z" fill="#ff5f00"/></svg>
+                                **** 8765
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-edit"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+                                <button class="btn-action btn-delete"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <a href="#" class="page-item"><i data-lucide="chevron-left" style="width:16px;height:16px;"></i></a>
+            <a href="#" class="page-item active">1</a>
+            <a href="#" class="page-item">2</a>
+            <a href="#" class="page-item">3</a>
+            <a href="#" class="page-item">4</a>
+            <a href="#" class="page-item">5</a>
+        </div>
+
+    </main>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
