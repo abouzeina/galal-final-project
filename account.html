@@ -4,10 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Spend - Account</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
-    <link rel="stylesheet" href="dashboard.css">
-    <!-- Lucide Icons -->
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/account.css">
+
+    <!-- Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -15,22 +19,18 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-brand">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
-                <line x1="6" y1="12" x2="18" y2="12"></line>
-                <path d="M12 8v8"></path>
-            </svg>
+            <img src="assets/Group.png" alt="Smart Spend Logo">
             <span>SMART SPEND</span>
         </div>
-
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+            <i data-lucide="menu"></i>
+        </button>
         <div class="nav-links">
             <a href="dashboard.html">Home</a>
             <a href="reports.html">Reports</a>
-            <a href="add-expense.html">Add Expense</a>
             <a href="expense-list.html">Expense List</a>
             <a href="account.html" class="active">Account</a>
         </div>
-
         <div class="nav-actions">
             <a href="login.html"><button class="btn-login">Log In</button></a>
             <a href="register.html"><button class="btn-register">Register</button></a>
@@ -39,15 +39,14 @@
 
     <!-- Main Content -->
     <main class="dashboard-main">
-        
+
         <h1 class="page-title">Account</h1>
 
         <!-- Profile Card -->
         <div class="card profile-card">
             <div class="profile-info">
                 <div class="avatar-wrapper">
-                    <!-- Placeholder avatar, using a generic image URL since we don't have the exact user photo -->
-                    <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=d1d5db&color=374151" alt="Alex Johnson">
+                    <img src="assets/1764004502255.JPG" alt="Alex Johnson">
                     <div class="verified-badge-icon">
                         <i data-lucide="check"></i>
                     </div>
@@ -67,86 +66,88 @@
 
         <!-- Personal Details -->
         <div class="card">
-            <h2 class="card-title" style="margin-bottom: 24px; font-size: 18px; color: #111827; font-weight: 700;">Personal Details</h2>
-            
+            <h2 class="card-title" style="margin-bottom:24px;font-size:18px;color:#111827;font-weight:700;">Personal Details</h2>
             <form action="#">
                 <div class="form-grid">
+
                     <!-- Full Name -->
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>Full Name</label>
+                    <div class="form-group">
+                        <label for="accountName">Full Name</label>
                         <div class="input-wrapper">
                             <span class="input-icon-left"><i data-lucide="user"></i></span>
-                            <input type="text" class="form-control" value="Alex Johnson">
+                            <input type="text" id="accountName" class="form-control" value="Alex Johnson">
                         </div>
                     </div>
 
-                    <!-- Email Address -->
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>Email Address</label>
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="accountEmail">Email Address</label>
                         <div class="input-wrapper">
                             <span class="input-icon-left"><i data-lucide="mail"></i></span>
-                            <input type="email" class="form-control" value="alex.johnson@fintech.com">
+                            <input type="email" id="accountEmail" class="form-control" value="alex.johnson@fintech.com">
                         </div>
                     </div>
 
                     <!-- Password -->
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>Password</label>
+                    <div class="form-group">
+                        <label for="accountPassword">Password</label>
                         <div class="input-wrapper">
                             <span class="input-icon-left"><i data-lucide="lock"></i></span>
-                            <input type="password" class="form-control has-right-icon" value="password123">
+                            <input type="password" id="accountPassword" class="form-control has-right-icon" placeholder="Enter new password">
                             <span class="input-icon-right"><i data-lucide="eye"></i></span>
                         </div>
                     </div>
 
                     <!-- Update Button -->
-                    <div class="form-group" style="margin-bottom: 0;">
+                    <div class="form-group">
                         <button type="button" class="btn-update">
                             <i data-lucide="save"></i> Update Profile
                         </button>
                     </div>
+
                 </div>
             </form>
         </div>
 
-        <!-- Row: Category & Budget -->
+        <!-- Row: Category Management & Monthly Budget -->
         <div class="grid-row top">
+
             <!-- Category Management -->
             <div class="card">
-                <h2 class="card-title" style="margin-bottom: 16px; font-size: 18px; color: #111827; font-weight: 700;">Category Management</h2>
-                <p style="font-size: 14px; color: #374151; margin-bottom: 16px;">Current Categories</p>
-                
+                <h2 class="card-title" style="margin-bottom:16px;font-size:18px;color:#111827;font-weight:700;">Category Management</h2>
+                <p style="font-size:14px;color:#374151;margin-bottom:16px;">Current Categories</p>
                 <div class="categories-container">
-                    <div class="cat-pill pill-green">Food & Dining <i data-lucide="x"></i></div>
-                    <div class="cat-pill pill-blue">Transportation <i data-lucide="x"></i></div>
-                    <div class="cat-pill pill-purple">Entertainment <i data-lucide="x"></i></div>
-                    <div class="cat-pill pill-green">Food & Dining <i data-lucide="x"></i></div>
-                    <div class="cat-pill pill-blue">Transportation <i data-lucide="x"></i></div>
-                    <div class="cat-pill pill-purple">Entertainment <i data-lucide="x"></i></div>
-                    <div class="cat-pill pill-orange">Shopping <i data-lucide="x"></i></div>
-                    <div class="cat-pill pill-red">Healthcare <i data-lucide="x"></i></div>
-                    <div class="cat-pill pill-red">Healthcare <i data-lucide="x"></i></div>
+                    <div class="cat-pill pill-green">Food &amp; Dining</div>
+                    <div class="cat-pill pill-blue">Transportation</div>
+                    <div class="cat-pill pill-purple">Entertainment</div>
+                    <div class="cat-pill pill-orange">Shopping</div>
+                    <div class="cat-pill pill-red">Healthcare</div>
+                    <div class="cat-pill pill-blue">Technology</div>
+                    <div class="cat-pill pill-green">Coffee</div>
                 </div>
             </div>
 
             <!-- Monthly Budget -->
             <div class="card">
-                <h2 class="card-title" style="margin-bottom: 16px; font-size: 18px; color: #111827; font-weight: 700;">Monthly Budget</h2>
-                <p style="font-size: 14px; color: #374151; margin-bottom: 8px;">Total Monthly Budget</p>
-                
-                <input type="text" class="budget-input" value="2,500">
+                <h2 class="card-title" style="margin-bottom:16px;font-size:18px;color:#111827;font-weight:700;">Monthly Budget</h2>
+                <p style="font-size:14px;color:#374151;margin-bottom:8px;">Total Monthly Budget</p>
+
+                <input type="text" class="budget-input" id="budgetInput" value="2,500">
 
                 <div class="current-spending-container">
-                    <div class="current-spending-label">Current Spending</div>
-                    <div class="current-spending-amount">$1,847</div>
-                    
-                    <div class="budget-progress-track">
-                        <div class="budget-progress-fill"></div>
+                    <div class="budget-alert" id="budget-alert-msg" style="display:none;margin-bottom:16px;">
+                        <i data-lucide="alert-circle"></i>
+                        <span>You have reached your maximum budget limit!</span>
                     </div>
-                    <div class="budget-progress-text">74% of budget used</div>
+                    <div class="current-spending-label">Current Spending</div>
+                    <div class="current-spending-amount" id="spendingAmount">$1,847</div>
+                    <div class="budget-progress-track">
+                        <div class="budget-progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="budget-progress-text" id="progressText">74% of budget used</div>
                 </div>
 
-                <button type="button" class="btn-update" style="margin-top: 24px;">
+                <button type="button" class="btn-update" id="saveBudgetBtn" style="margin-top:24px;">
                     <i data-lucide="save"></i> Save Budget
                 </button>
             </div>
@@ -154,9 +155,9 @@
 
     </main>
 
-    <!-- Initialize Icons -->
-    <script>
-        lucide.createIcons();
-    </script>
+    <!-- Scripts -->
+    <script src="js/navbar.js"></script>
+    <script src="js/account.js"></script>
+    <script>lucide.createIcons();</script>
 </body>
 </html>

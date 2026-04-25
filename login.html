@@ -4,52 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Spend - Login</title>
-    <link rel="stylesheet" href="index.css">
-    <!-- استخدام مكتبة الأيقونات -->
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <!-- Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
 
     <div class="auth-container">
-        <!-- الجانب الأيسر (الصورة) -->
+
+        <!-- Left Panel: Illustration -->
         <div class="auth-left">
-            <!-- يرجى وضع مسار الصورة الصحيح هنا بمجرد استخراجها من فيجما -->
             <img src="assets/image 2 (1).png" alt="Smart Spend Illustration">
         </div>
 
-        <!-- الجانب الأيمن (الفورم) -->
+        <!-- Right Panel: Form -->
         <div class="auth-right">
             <div class="auth-form-wrapper">
+
                 <h1 class="auth-title">Welcome back to Smart Spend</h1>
-                
+
                 <form action="#">
-                    <!-- البريد الإلكتروني -->
+
+                    <!-- Email -->
                     <div class="form-group">
-                        <label>Email Address</label>
+                        <label for="loginEmail">Email Address</label>
                         <div class="input-wrapper">
                             <span class="input-icon-left"><i data-lucide="mail"></i></span>
-                            <input type="email" class="form-control" placeholder="alex.johnson@fintech.com">
+                            <input type="email" id="loginEmail" class="form-control" placeholder="alex.johnson@fintech.com">
                         </div>
                     </div>
 
-                    <!-- كلمة المرور -->
+                    <!-- Password -->
                     <div class="form-group" style="margin-bottom: 0;">
-                        <label>Password</label>
+                        <label for="loginPassword">Password</label>
                         <div class="input-wrapper">
                             <span class="input-icon-left"><i data-lucide="lock"></i></span>
-                            <input type="password" class="form-control has-right-icon" value="password123">
+                            <input type="password" id="loginPassword" class="form-control has-right-icon" placeholder="Enter your password">
                             <span class="input-icon-right"><i data-lucide="eye"></i></span>
                         </div>
                     </div>
-                    
+
                     <a href="#" class="forgot-password">Forgot password?</a>
 
                     <button type="button" class="btn btn-primary">Login</button>
-                    
-                    <div class="divider">
-                        <span>OR</span>
-                    </div>
-                    
+
+                    <div class="divider"><span>OR</span></div>
+
                     <button type="button" class="btn btn-google">
                         <svg width="18" height="18" viewBox="0 0 48 48">
                             <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
@@ -61,21 +65,19 @@
                     </button>
 
                     <div class="auth-switch">
-                        Don't have an account? <a href="register.html">Signup</a>
+                        Don't have an account? <a href="register.html">Sign up</a>
                     </div>
-                    
+
                     <div class="security-text">
                         <i data-lucide="lock"></i>
                         Your data is encrypted and never shared without your consent.
                     </div>
+
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- تفعيل الأيقونات -->
-    <script>
-      lucide.createIcons();
-    </script>
+    <script>lucide.createIcons();</script>
 </body>
 </html>
